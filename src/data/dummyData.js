@@ -1,0 +1,92 @@
+import { v4 as uuidv4 } from 'uuid';
+import { subDays, format } from 'date-fns';
+
+const generateDate = (daysAgo) => {
+  return format(subDays(new Date(), daysAgo), 'yyyy-MM-dd');
+};
+
+export const dummyRecords = [
+  {
+    id: uuidv4(),
+    category: 'Food',
+    subcategory: 'Breakfast',
+    date: generateDate(0),
+    time: '08:30',
+    mealName: 'Oatmeal with Berries',
+    notes: 'Healthy start',
+    createdAt: Date.now() - 10000,
+  },
+  {
+    id: uuidv4(),
+    category: 'Health Reading',
+    subcategory: 'Blood Pressure',
+    date: generateDate(0),
+    time: '09:00',
+    systolic: '120',
+    diastolic: '80',
+    notes: 'Normal',
+    createdAt: Date.now() - 9000,
+  },
+  {
+    id: uuidv4(),
+    category: 'Exercise',
+    subcategory: 'Walk',
+    date: generateDate(0),
+    time: '07:00',
+    duration: '30',
+    calories: '150',
+    distance: '2.5',
+    notes: 'Morning walk in the park',
+    createdAt: Date.now() - 8000,
+  },
+  {
+    id: uuidv4(),
+    category: 'Health Reading',
+    subcategory: 'Glucose',
+    date: generateDate(1),
+    time: '08:00',
+    reading: '95',
+    notes: 'Fasting',
+    createdAt: Date.now() - 86400000,
+  },
+  {
+    id: uuidv4(),
+    category: 'Health Reading',
+    subcategory: 'Weight',
+    date: generateDate(1),
+    time: '08:05',
+    weight: '70.5',
+    notes: '',
+    createdAt: Date.now() - 86300000,
+  },
+  {
+    id: uuidv4(),
+    category: 'Food',
+    subcategory: 'Water',
+    date: generateDate(0),
+    time: '10:00',
+    waterAmount: '500',
+    notes: '',
+    createdAt: Date.now() - 7000,
+  },
+  {
+    id: uuidv4(),
+    category: 'Health Reading',
+    subcategory: 'Weight',
+    date: generateDate(5),
+    time: '08:00',
+    weight: '71.2',
+    notes: '',
+    createdAt: Date.now() - 5 * 86400000,
+  },
+  {
+    id: uuidv4(),
+    category: 'Health Reading',
+    subcategory: 'Weight',
+    date: generateDate(3),
+    time: '08:00',
+    weight: '70.8',
+    notes: '',
+    createdAt: Date.now() - 3 * 86400000,
+  },
+];
